@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Rhythm ji ❤️</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#ff4d6d">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;font-family:Poppins,Arial}
+body{
+  background: radial-gradient(circle at top,#ff9a9e,#fad0c4);
+  display:flex;justify-content:center;align-items:center;
+}
+
+/* START SCREEN */
+#startScreen{
+  position:fixed;inset:0;
+  background:linear-gradient(135deg,#ff758f,#ff4d6d);
+  display:flex;justify-content:center;align-items:center;
+  z-index:9999;
+}
+#startBtn{
+  padding:18px 36px;
+  font-size:22px;
+  border:none;border-radius:40px;
+  background:white;color:#ff4d6d;
+  font-weight:bold;
+  box-shadow:0 15px 40px rgba(0,0,0,.4);
+}
+
+/* CARD */
+.card{
+  z-index:5;
+  width:92%;max-width:420px;
+  padding:24px;border-radius:26px;
+  background:rgba(255,255,255,.2);
+  backdrop-filter:blur(18px);
+  box-shadow:0 25px 60px rgba(0,0,0,.35);
+  text-align:center;
+  animation:float 4s ease-in-out infinite;
+}
+@keyframes float{50%{transform:translateY(-12px)}}
+
+.card img{
+  width:260px;max-width:100%;
+  border-radius:20px;
+  box-shadow:0 12px 30px rgba(0,0,0,.35);
+  margin-bottom:14px;
+}
+h1,h2,p{color:white;text-shadow:0 3px 10px rgba(0,0,0,.4)}
+p{font-size:17px;margin:6px 0}
+
+.buttons{margin-top:16px;position:relative;height:90px}
+button{
+  padding:14px 30px;font-size:18px;
+  border:none;border-radius:30px;cursor:pointer;
+}
+#yes{
+  background:linear-gradient(135deg,#ff4d6d,#ff758f);
+  color:white;box-shadow:0 10px 25px rgba(255,77,109,.6);
+}
+#no{
+  position:absolute;
+  background:white;color:#ff4d6d;
+}
+
+/* EFFECTS */
+canvas{position:fixed;inset:0;z-index:1}
+.heart,.sparkle,.kiss{
+  position:fixed;font-size:26px;
+  animation:fly 2s linear forwards;
+}
+@keyframes fly{
+  to{transform:translateY(-200px) scale(1.5);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<!-- START SCREEN -->
+<div id="startScreen">
+  <button id="startBtn">Tap to Start 💖</button>
+</div>
+
+<canvas id="fx"></canvas>
+
+<div class="card">
+  <img src="image.jpeg">
+  <h1>Hey Rhythm ji bube ❤️</h1>
+  <p>Every moment with you feels like home 🏡</p>
+  <p>I coded my heart into this.</p>
+  <h2>Will you be my Valentine? 💘</h2>
+
+  <div class="buttons">
+    <button id="yes">YES ❤️</button>
+    <button id="no">NO 😈</button>
+  </div>
+</div>
+
+<audio id="song1" loop src="song1.mp3"></audio>
+<audio id="song2" src="song2.mp3"></audio>
+
+<script>
+const song1=document.getElementById("song1");
+const song2=document.getElementById("song2");
+const startScreen=document.getElementById("startScreen");
+
+/* START */
+document.getElementById("startBtn").onclick=()=>{
+  song1.play();
+  startScreen.style.display="none";
+};
+
+/* NO BUTTON ESCAPE */
+const no=document.getElementById("no");
+["mouseover","touchstart","click"].forEach(e=>{
+  no.addEventListener(e,()=>{
+    no.style.left=Math.random()*70+"vw";
+    no.style.top=Math.random()*50+"px";
+  });
+});
+
+/* YES CLICK */
+document.getElementById("yes").onclick=()=>{
+  song1.pause();song2.play();
+  romanticScene();
+};
+
+/* ROMANTIC SCENE */
+function romanticScene(){
+  document.body.innerHTML+=`
+  <div style="
+    position:fixed;inset:0;
+    display:flex;flex-direction:column;
+    justify-content:center;align-items:center;
+    background:radial-gradient(circle,#ff758f,#ff4d6d);
+    color:white;text-align:center;z-index:9998">
+    <h1 style="font-size:36px">Apna bana liya ❤️</h1>
+    <p style="font-size:20px;margin-top:10px">
+      Tu meri duniya hai 🥹💍<br>
+      Aaj, kal, hamesha.
+    </p>
+  </div>`;
+  for(let i=0;i<40;i++)spawn("💋");
+  setInterval(()=>spawn("✨"),200);
+  setInterval(()=>spawn("💖"),300);
+}
+
+/* SPAWN EFFECT */
+function spawn(e){
+  const d=document.createElement("div");
+  d.className="kiss";
+  d.innerHTML=e;
+  d.style.left=Math.random()*100+"vw";
+  d.style.top="100vh";
+  document.body.appendChild(d);
+  setTimeout(()=>d.remove(),2000);
+}
+
+/* PHONE SHAKE HEART RAIN */
+window.addEventListener("devicemotion",e=>{
+  const a=Math.abs(e.accelerationIncludingGravity.x||0);
+  if(a>15)for(let i=0;i<10;i++)spawn("❤️");
+});
+
+/* FIREWORKS */
+const c=document.getElementById("fx"),x=c.getContext("2d");
+c.width=innerWidth;c.height=innerHeight;
+let p=[];
+function fire(){
+  for(let i=0;i<80;i++)
+    p.push({x:innerWidth/2,y:innerHeight/2,
+      vx:(Math.random()-.5)*8,vy:(Math.random()-.5)*8,l:100});
+}
+function anim(){
+  x.clearRect(0,0,c.width,c.height);
+  p.forEach((o,i)=>{
+    o.x+=o.vx;o.y+=o.vy;o.l--;
+    x.fillStyle="rgba(255,255,255,"+o.l/100+")";
+    x.beginPath();x.arc(o.x,o.y,3,0,7);x.fill();
+    if(o.l<=0)p.splice(i,1);
+  });
+  requestAnimationFrame(anim);
+}
+anim();
+setInterval(fire,3000);
+</script>
+
+</body>
+</html>
